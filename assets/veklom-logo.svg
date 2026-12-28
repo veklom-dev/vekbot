@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" role="img" aria-label="VEKLOM">
+  <rect width="360" height="80" rx="12" fill="#0B1120"/>
+  <g transform="translate(22,16)">
+    <path d="M6 6 L24 44 L42 6 L34 6 L24 27 L14 6 Z" fill="#22D3EE"/>
+    <path d="M18 6 L24 19 L30 6 Z" fill="#10B981"/>
+  </g>
+  <text x="82" y="50" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#F8FAFC">VEKLOM</text>
+</svg>

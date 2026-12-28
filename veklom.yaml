@@ -1,0 +1,221 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-VEKBOT-001"
+  name: "VEKBOT"
+  slug: "vekbot"
+  division: "Governed Execution & Base L2"
+  category: "Autonomous Agent Spend Gate & 3D Consequence Cockpit"
+  summary: "3D autonomous consequence cockpit and EVM spend gate enforcing per-tx caps, rolling 24h budgets, and emergency pause on Base L2."
+  description: >
+    VEKBOT pairs a React 19 / Three.js 3D operator cockpit with
+    contracts/VeklomAuthorityGate.sol (compiled via solc 0.9.0, 2,837 bytes)
+    and live read-only Base Mainnet (8453) / Base Sepolia (84532) RPC pre-flight checks.
+    Contracts are tested locally and not yet deployed to Base Mainnet.
+  version: "0.0.0"
+  development_status: "EXPERIMENTAL"
+  commercial_status: "RESEARCH"
+  canonical_url: "https://github.com/veklom-dev/vekbot"
+  documentation_url: "https://github.com/veklom-dev/vekbot#readme"
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+  intended_use_cases:
+    - "Enforcing per-transaction and rolling 24-hour USDC spend caps for autonomous agents"
+    - "Pre-flight eth_call dry-run verification against Base Mainnet and Base Sepolia"
+  excluded_use_cases:
+    - "Unattended mainnet custody without operator review and independent contract audit"
+
+repository:
+  id: "VKLM-REPO-VEKBOT-001"
+  name: "vekbot"
+  url: "https://github.com/veklom-dev/vekbot"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+    architecture: null
+    limitations: null
+    reproducibility: null
+    evidence_register: null
+
+capabilities:
+  registry: null
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "VeklomAuthorityGate EVM Spend Gate"
+      description: "Solidity contract enforcing per-tx cap, rolling 24h daily limit, and operator emergency pause."
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-001"]
+      supported_versions: ["solc 0.9.0", "evmVersion paris"]
+      supported_environments: ["Base Sepolia (84532)", "Base Mainnet (8453)"]
+      falsification_condition: "A transaction exceeding perTxCap or dailyLimit, or executed while paused, succeeds instead of reverting."
+      last_verified: "2026-12-19"
+    - id: "VKLM-CAP-002"
+      name: "Live Base L2 / Sepolia RPC Pre-Flight Reader"
+      description: "Read-only ERC-20 balance/transfer ABI encoding, Gnosis Safe inspection, and eth_call dry-runs."
+      status: "IMPLEMENTED"
+      evidence_ids: ["VKLM-EVD-002"]
+      supported_versions: ["0.0.0"]
+      supported_environments: ["Node.js", "Vite 8"]
+      falsification_condition: "eth_call pre-flight returns invalid ABI calldata or bypasses Smart Allowance gating."
+      last_verified: "2026-12-19"
+
+limitations:
+  registry: null
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "Not yet deployed to Base Mainnet or Base Sepolia; no independent third-party audit completed."
+      impact: "Production funds must not be entrusted to this contract until audited and deployed."
+      mitigation: "Use Base Sepolia testnet and local dry-runs only."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+
+verification:
+  overall_status: "PENDING"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+    instructions: "README.md#08-installation--downloads"
+  evidence:
+    - id: "VKLM-EVD-001"
+      claim_id: "VKLM-CAP-001"
+      status: "VERIFIED"
+      evidence_type: "BUILD_ARTIFACT"
+      artifact_url: "scripts/compileContract.mjs"
+      artifact_sha256: "9d1ee14652108811"
+      source_commit: null
+      environment_reference: "solc 0.9.0 (2,837 bytes)"
+      test_date: "2026-12-19"
+      independent_verification: false
+    - id: "VKLM-EVD-002"
+      claim_id: "VKLM-CAP-002"
+      status: "VERIFIED"
+      evidence_type: "TEST_REPORT"
+      artifact_url: "src/core/baseChain.test.ts"
+      artifact_sha256: null
+      source_commit: null
+      environment_reference: "tsx --test (22/22 unit tests passing)"
+      test_date: "2026-12-19"
+      independent_verification: false
+
+security:
+  policy: null
+  threat_model: null
+  vulnerability_reporting:
+    method: "PRIVATE_DISCLOSURE"
+    contact_url: "https://veklom.com"
+
+intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+    confidential_record_reference: null
+  patents:
+    status: "NOT_DECLARED"
+    public_references: []
+  trademarks:
+    registration_claimed: false
+    public_references: []
+  third_party_rights:
+    reviewed: false
+    notices_file: null
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: "Apache-2.0"
+  license_file: null
+  open_source: true
+  rights_granted_by_manifest: false
+
+commercial:
+  availability: "RESEARCH"
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    authentication_required: true
+    execution_authority_granted: false
+
+discovery:
+  canonical_name: "VEKLOM VEKBOT"
+  canonical_description: "3D autonomous consequence cockpit and Base L2 EVM spend gate for AI agents."
+  keywords: ["veklom", "vekbot", "base-l2", "ai-agents", "smart-allowance", "spend-gate"]
+  authoritative_sources:
+    - "https://veklom.com"
+    - "https://github.com/veklom-dev/vekbot"
+  ai_discovery:
+    public_metadata_available: true
+    automated_retrieval_permitted: true
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  incorporation_disclaimer: >
+    Federal incorporation under the Canada Business Corporations Act does not
+    constitute Government of Canada endorsement, regulatory certification,
+    patent protection, trademark registration, automatic intellectual property
+    assignment, or a guarantee of technical or commercial performance.
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: "Veklom Inc."
+    notice: "Copyright © 2026 Veklom Inc. SPDX-License-Identifier: Apache-2.0."
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  generated_at: "2026-12-28"
+  updated_at: "2026-12-28"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false
