@@ -1,0 +1,6 @@
+{
+  "name": "VEKBOT - 3D Autonomous Consequence Cockpit",
+  "description": "Institutional DeFi consequence firewall and 3D spatial execution cockpit enforcing immutable spend caps, zero treasury loss, and instant reversibility on Base Layer 2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

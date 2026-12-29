@@ -38,7 +38,7 @@ product:
   summary: "3D autonomous consequence cockpit and EVM spend gate enforcing per-tx caps, rolling 24h budgets, and emergency pause on Base L2."
   description: >
     VEKBOT pairs a React 19 / Three.js 3D operator cockpit with
-    contracts/VeklomAuthorityGate.sol (compiled via solc 0.9.0, 2,837 bytes)
+    contracts/VeklomAuthorityGate.sol (compiled via solc 0.8.24, 2,837 bytes)
     and live read-only Base Mainnet (8453) / Base Sepolia (84532) RPC pre-flight checks.
     Contracts are tested locally and not yet deployed to Base Mainnet.
   version: "0.0.0"
@@ -80,7 +80,7 @@ capabilities:
       description: "Solidity contract enforcing per-tx cap, rolling 24h daily limit, and operator emergency pause."
       status: "VERIFIED"
       evidence_ids: ["VKLM-EVD-001"]
-      supported_versions: ["solc 0.9.0", "evmVersion paris"]
+      supported_versions: ["solc 0.8.24", "evmVersion paris"]
       supported_environments: ["Base Sepolia (84532)", "Base Mainnet (8453)"]
       falsification_condition: "A transaction exceeding perTxCap or dailyLimit, or executed while paused, succeeds instead of reverting."
       last_verified: "2026-12-19"
@@ -118,7 +118,7 @@ verification:
       artifact_url: "scripts/compileContract.mjs"
       artifact_sha256: "9d1ee14652108811"
       source_commit: null
-      environment_reference: "solc 0.9.0 (2,837 bytes)"
+      environment_reference: "solc 0.8.24 (2,837 bytes)"
       test_date: "2026-12-19"
       independent_verification: false
     - id: "VKLM-EVD-002"

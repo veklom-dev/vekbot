@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #081210;
+    color: #e6f0ec;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pure-CSS Drafting Grid Presets (Zero External Image Overhead) */
+/* Layers: subtle radial ambient glow + 20px micro-dot matrix + 60px hairline drafting grid */
+
+.grid-drafting-green {
+  background-color: #07110e;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16, 185, 129, 0.09), transparent 70%),
+    radial-gradient(circle, rgba(16, 185, 129, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 185, 129, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.065) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.grid-midnight-slate {
+  background-color: #090e1a;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(56, 189, 248, 0.09), transparent 70%),
+    radial-gradient(circle, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.grid-clean-obsidian {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(circle, rgba(161, 161, 170, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(161, 161, 170, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(161, 161, 170, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.grid-blueprint-steel {
+  background-color: #091628;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(96, 165, 250, 0.12), transparent 70%),
+    radial-gradient(circle, rgba(147, 197, 253, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(96, 165, 250, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+/* Orthogonal Bus Flow Animation */
+@keyframes busDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.bus-flow-line {
+  stroke-dasharray: 6 6;
+  animation: busDashFlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-flow-line {
+    animation: none;
+  }
+}
+
+/* Custom thin scrollbars inside dense capsules */
+.capsule-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.capsule-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.capsule-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+.capsule-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}

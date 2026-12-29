@@ -56,7 +56,7 @@ VEKBOT is a 3D autonomous consequence cockpit paired with an on-chain Solidity s
 
 | ID | Capability | Status | Evidence |
 |---|---|---|---|
-| VKLM-CAP-001 | `VeklomAuthorityGate.sol` spend gate (`solc 0.9.0`, 2,837 bytes) | IMPLEMENTED | `scripts/compileContract.mjs` (`sha256: 9d1ee14652108811...`) |
+| VKLM-CAP-001 | `VeklomAuthorityGate.sol` spend gate (`solc 0.8.24`, 2,837 bytes) | IMPLEMENTED | `scripts/compileContract.mjs` (`sha256: 9d1ee14652108811...`) |
 | VKLM-CAP-002 | Live Base L2 / Sepolia RPC reader & `eth_call` pre-flight | IMPLEMENTED | `src/core/baseChain.ts` / `src/core/baseChain.test.ts` |
 | VKLM-CAP-003 | Base Sepolia / Mainnet live contract deployment | PLANNED | `scripts/deployBaseSepolia.mjs --dry-run` |
 
