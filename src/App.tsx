@@ -30,8 +30,9 @@ import { CommandFactoryStage } from './components/factory/CommandFactoryStage';
 import { OnboardingDrawer } from './components/factory/OnboardingDrawer';
 import { SovereignPerimeter3D } from './components/factory/SovereignPerimeter3D';
 import { AlertOctagon, RotateCcw, ShieldAlert, X } from 'lucide-react';
+import { VekbotEcosystemLanding } from './components/VekbotEcosystemLanding';
 
-export default function App() {
+function VekbotCockpitWorkspace({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const [savedInit] = useState(() => loadSavedBlueprint());
   const [simState, setSimState] = useState<SimulationState>(simulationEngine.getState());
   const [full3D, setFull3D] = useState(false);
@@ -136,16 +137,27 @@ export default function App() {
       <header className="sticky top-0 z-50 h-[57px] bg-[#081210]/96 border-b border-white/10">
         <div className="max-w-[1440px] mx-auto h-full px-5 flex items-center justify-between gap-8">
           {/* Zone 1: Single text wordmark */}
-          <button
-            type="button"
-            onClick={() => {
-              setFull3D(false);
-              setSetupOpen(false);
-            }}
-            className="text-base font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            VEKBOT
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            {onBackToEcosystem && (
+              <button
+                type="button"
+                onClick={onBackToEcosystem}
+                className="px-2.5 py-1 rounded border border-emerald-500/40 bg-emerald-950/30 hover:border-emerald-300 text-emerald-300 text-xs font-mono cursor-pointer"
+              >
+                ← Ecosystem
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setFull3D(false);
+                setSetupOpen(false);
+              }}
+              className="text-base font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              VEKBOT
+            </button>
+          </div>
 
           {/* Zone 2: 4 concise single-line navigation links */}
           <nav aria-label="Workspace views" className="hidden md:flex items-center gap-7 text-xs font-medium">
@@ -402,4 +414,12 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+export default function App() {
+  const [showCockpit, setShowCockpit] = useState(false);
+  if (showCockpit) {
+    return <VekbotCockpitWorkspace onBackToEcosystem={() => setShowCockpit(false)} />;
+  }
+  return <VekbotEcosystemLanding onOpenCockpit={() => setShowCockpit(true)} />;
 }

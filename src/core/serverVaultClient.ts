@@ -176,6 +176,9 @@ class ServerVaultClient {
   }
 
   public async refreshBoard(): Promise<PublicSafetyBoardSnapshot | null> {
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      return this.board;
+    }
     try {
       const res = await fetch('/api/safety-board');
       const body = await res.json();
@@ -190,6 +193,9 @@ class ServerVaultClient {
   }
 
   public async refreshAuthStatus(): Promise<AdminAuthStatus> {
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      return this.authStatus;
+    }
     try {
       const headers: Record<string, string> = {};
       if (this.adminToken) headers.Authorization = `Bearer ${this.adminToken}`;
