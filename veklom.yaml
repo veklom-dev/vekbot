@@ -157,8 +157,8 @@ intellectual_property:
 
 licensing:
   license_status: "PENDING_REVIEW"
-  license_identifier: "Apache-2.0"
-  license_file: null
+  license_identifier: null
+  license_file: "LICENSE"
   open_source: true
   rights_granted_by_manifest: false
 
@@ -204,7 +204,7 @@ legal:
   copyright:
     year: 2026
     verified_rights_holder: "Veklom Inc."
-    notice: "Copyright © 2026 Veklom Inc. SPDX-License-Identifier: Apache-2.0."
+    notice: "Copyright © 2026 Veklom Inc. All rights reserved. See LICENSE."
   disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
 
 manifest:

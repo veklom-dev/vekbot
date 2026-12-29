@@ -1,3 +1,5 @@
+> **Smart-Contract Warning — TESTNET-ONLY & UNAUDITED:** The Solidity contracts in this repository (`contracts/VeklomAuthorityGate.sol`) are **TESTNET-ONLY & UNAUDITED**. Do not deploy or route real mainnet funds until an independent third-party security audit is completed.
+
 <div align="center">
 
 <img src="./assets/veklom-logo.svg" alt="VEKLOM" width="240">
@@ -32,7 +34,7 @@
 | Development Status | EXPERIMENTAL |
 | Verification Status | PENDING |
 | Ownership Status | PENDING |
-| License | Apache-2.0 |
+| License | See [`LICENSE`](./LICENSE) (All Rights Reserved — Evaluation & Discovery Only; formal review pending) |
 | Maintainer | veklom-dev |
 | Last Reviewed | 2026-12-28 |
 
@@ -98,7 +100,7 @@ Veklom Inc. is identified as a Canadian corporation incorporated under the Canad
 
 # 20. Legal Notices
 
-Copyright © 2026 Veklom Inc. SPDX-License-Identifier: Apache-2.0.
+Copyright © 2026 Veklom Inc. All rights reserved. See [LICENSE](./LICENSE).
 
 ---
 
